@@ -30,14 +30,38 @@ const client = new MongoClient(uri, {
 
 async function run() {
     try {
-        // Connect the client to the server	(optional starting in v4.7)
-        await client.connect();
-        // Send a ping to confirm a successful connection
-        await client.db("admin").command({ ping: 1 });
-        console.log("Pinged your deployment. You successfully connected to MongoDB!");
+
+        // await client.connect();
+
+        // await client.db("admin").command({ ping: 1 });
+
+        const database = client.db("plant_care").collection("plant_data_collection");
+        const users = client.db("users_collection").collection("user_collection_data");
+
+        app.post("/users",async(req,res)=>{
+            const data = req.body;
+            const result = await users.insertOne(data)
+            res.send(result)
+        })
+        app.get("/users",async(req,res)=>{
+            const result = await users.find().toArray();
+            res.send(result)
+        })
+        app.post("/plants", async (req, res) => {
+            const data = req.body;
+            // console.log(data)
+            const result = await  database.insertOne(data)
+            res.send(result)
+        })
+        app.get("/plants",async(req,res)=>{
+            const result = await database.find().toArray();
+            res.send(result)
+        })
+
+
     } finally {
-        // Ensures that the client will close when you finish/error
-        await client.close();
+
+
     }
 }
 run().catch(console.dir);
