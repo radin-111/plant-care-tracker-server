@@ -41,8 +41,8 @@ async function run() {
         })
         app.delete("/plants/:id",async(req,res)=>{
             const id = req.params.id;
-            const qery = {_id: new ObjectId(id)}
-            const result = await database.deleteOne(qery)
+            const query = {_id: new ObjectId(id)}
+            const result = await database.deleteOne(query)
             res.send(result)
         })
         app.get("/users", async (req, res) => {
