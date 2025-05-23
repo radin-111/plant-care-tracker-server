@@ -29,7 +29,7 @@ async function run() {
     try {
 
 
-
+        await client.connect();
 
         const database = client.db("plant_care").collection("plant_data_collection");
         const users = client.db("users_collection").collection("user_collection_data");
@@ -39,9 +39,21 @@ async function run() {
             const result = await users.insertOne(data)
             res.send(result)
         })
-        app.delete("/plants/:id",async(req,res)=>{
+        app.put("/update/:id", async (req, res) => {
             const id = req.params.id;
-            const query = {_id: new ObjectId(id)}
+            const query = { _id: new ObjectId(id) }
+            const updatedPlant = req.body;
+            const options = { upsert: true };
+            const updatedDoc = {
+                $set: updatedPlant
+            }
+            const result = await database.updateOne(query, updatedDoc, options);
+
+            res.send(result);
+        })
+        app.delete("/plants/:id", async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) }
             const result = await database.deleteOne(query)
             res.send(result)
         })
