@@ -29,7 +29,7 @@ async function run() {
     try {
 
 
-        await client.connect();
+        // await client.connect();
 
         const database = client.db("plant_care").collection("plant_data_collection");
         const users = client.db("users_collection").collection("user_collection_data");
